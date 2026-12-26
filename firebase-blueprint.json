@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, virtual entertainment wallet, and social counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "displayName": { "type": "string", "description": "User display name (1-50 chars)." },
+        "bio": { "type": "string", "description": "Optional short profile bio (0-200 chars)." },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL or picker URI." },
+        "coins": { "type": "integer", "description": "Virtual entertainment coin balance for sending gifts." },
+        "diamonds": { "type": "integer", "description": "Earned virtual diamonds from hosting." },
+        "level": { "type": "integer", "description": "Host/viewer level (1-99)." },
+        "followersCount": { "type": "integer", "description": "Count of followers." },
+        "followingCount": { "type": "integer", "description": "Count of followed hosts." },
+        "lastCheckInDay": { "type": "string", "description": "Optional YYYY-MM-DD of last daily bonus claim." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "coins", "diamonds", "level", "followersCount", "followingCount", "createdAt", "updatedAt"]
+    },
+    "FollowEntry": {
+      "title": "FollowEntry",
+      "description": "A host followed by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "targetId": { "type": "string", "description": "Followed host ID." },
+        "targetName": { "type": "string", "description": "Followed host display name." },
+        "targetLevel": { "type": "integer", "description": "Host level." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["targetId", "targetName", "targetLevel", "createdAt"]
+    },
+    "GiftLog": {
+      "title": "GiftLog",
+      "description": "Record of virtual gifts sent by the user.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Room ID where gift was sent." },
+        "roomTitle": { "type": "string", "description": "Title of room." },
+        "giftId": { "type": "string", "description": "Catalog gift ID." },
+        "giftName": { "type": "string", "description": "Gift Arabic name." },
+        "giftEmoji": { "type": "string", "description": "Gift symbol." },
+        "cost": { "type": "integer", "description": "Total coin cost." },
+        "combo": { "type": "integer", "description": "Quantity combo." },
+        "recipientName": { "type": "string", "description": "Recipient host name." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["roomId", "roomTitle", "giftId", "giftName", "giftEmoji", "cost", "combo", "recipientName", "createdAt"]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "Live video broadcast, PK battle, or multi-seat voice party room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "hostName": { "type": "string", "description": "Host display name." },
+        "hostLevel": { "type": "integer", "description": "Host level (1-99)." },
+        "title": { "type": "string", "description": "Room title (1-60 chars)." },
+        "category": { "type": "string", "enum": ["HOT", "PARTY", "PK", "MUSIC", "CHAT"], "description": "Room category." },
+        "roomType": { "type": "string", "enum": ["LIVE", "PARTY"], "description": "LIVE broadcast or PARTY voice seats." },
+        "status": { "type": "string", "enum": ["live", "ended"], "description": "Active lifecycle status." },
+        "themeIndex": { "type": "integer", "description": "Visual theme preset (0-5)." },
+        "viewerCount": { "type": "integer", "description": "Current viewer count." },
+        "likesCount": { "type": "integer", "description": "Accumulated heart taps." },
+        "pkOpponentName": { "type": "string", "description": "Optional PK rival name." },
+        "pkScoreHost": { "type": "integer", "description": "PK score for host side." },
+        "pkScoreOpponent": { "type": "integer", "description": "PK score for opponent side." },
+        "seatCount": { "type": "integer", "description": "Voice mic seat count (0-8)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["hostId", "hostName", "hostLevel", "title", "category", "roomType", "status", "themeIndex", "viewerCount", "likesCount", "pkScoreHost", "pkScoreOpponent", "seatCount", "createdAt", "updatedAt"]
+    },
+    "RoomMessage": {
+      "title": "RoomMessage",
+      "description": "Real-time chat or gift banner message inside a live room.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "description": "Sender Firebase Auth UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "senderLevel": { "type": "integer", "description": "Sender level." },
+        "text": { "type": "string", "description": "Message body (1-200 chars)." },
+        "msgType": { "type": "string", "enum": ["CHAT", "GIFT", "SYSTEM"], "description": "Message type." },
+        "roomStatus": { "type": "string", "enum": ["live"], "description": "Denormalized active room status." },
+        "giftEmoji": { "type": "string", "description": "Optional gift emoji." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["senderId", "senderName", "senderLevel", "text", "msgType", "roomStatus", "createdAt"]
+    },
+    "VoiceSeat": {
+      "title": "VoiceSeat",
+      "description": "Multi-seat audio slot in a voice party room.",
+      "type": "object",
+      "properties": {
+        "seatIndex": { "type": "integer", "description": "Seat index (0-7)." },
+        "occupantId": { "type": "string", "description": "Occupying user UID or empty string." },
+        "occupantName": { "type": "string", "description": "Occupying user display name." },
+        "occupantLevel": { "type": "integer", "description": "Occupying user level." },
+        "muted": { "type": "boolean", "description": "Microphone mute state." },
+        "roomStatus": { "type": "string", "enum": ["live"], "description": "Denormalized room status." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["seatIndex", "occupantId", "occupantName", "occupantLevel", "muted", "roomStatus", "updatedAt"]
+    },
+    "MomentPost": {
+      "title": "MomentPost",
+      "description": "Public social moment card posted by a user.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Author Firebase Auth UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "authorLevel": { "type": "integer", "description": "Author level." },
+        "caption": { "type": "string", "description": "Post text (1-300 chars)." },
+        "tag": { "type": "string", "enum": ["LIVE", "PARTY", "DAILY", "PK"], "description": "Post tag." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Visibility scope." },
+        "likesCount": { "type": "integer", "description": "Total likes." },
+        "themeIndex": { "type": "integer", "description": "Card gradient preset (0-5)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["authorId", "authorName", "authorLevel", "caption", "tag", "visibility", "likesCount", "themeIndex", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Owner-isolated user profile and virtual coin wallet." },
+    "/users/{userId}/following/{targetId}": { "schema": { "$ref": "#/entities/FollowEntry" }, "description": "Hosts followed by the user." },
+    "/users/{userId}/gift_logs/{logId}": { "schema": { "$ref": "#/entities/GiftLog" }, "description": "User virtual gift history." },
+    "/rooms/{roomId}": { "schema": { "$ref": "#/entities/LiveRoom" }, "description": "Active live broadcast and voice party rooms." },
+    "/rooms/{roomId}/messages/{messageId}": { "schema": { "$ref": "#/entities/RoomMessage" }, "description": "Real-time chat and gift messages inside a live room." },
+    "/rooms/{roomId}/seats/{seatId}": { "schema": { "$ref": "#/entities/VoiceSeat" }, "description": "Voice mic seat slots inside a party room." },
+    "/moments/{momentId}": { "schema": { "$ref": "#/entities/MomentPost" }, "description": "Public social moments feed." }
+  }
+}

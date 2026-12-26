@@ -1,0 +1,6 @@
+{
+  "name": "نبض لايف",
+  "description": "تطبيق بث مباشر تفاعلي وغرف صوتية جماعية وتحديات PK وإرسال الهدايا والرسائل",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
